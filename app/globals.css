@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* Cold-room palette: chilled steel surfaces, deep refrigerant teal for interaction. */
+:root {
+  --chill: #e7edef;
+  --panel: #f8fafa;
+  --ink: #142630;
+  --steel: #566b76;
+  --rule: #c3cfd4;
+  --coolant: #0b5168;
+  --coolant-soft: #d3e3e8;
+
+  --a-cuarentena: #dc3c3d;
+  --a-inspeccion: #f18a59;
+  --a-descuento: #fbb315;
+  --a-vigilancia: #257de0;
+  --a-normal: #0aac23;
+}
+
+@theme inline {
+  --color-chill: var(--chill);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-steel: var(--steel);
+  --color-rule: var(--rule);
+  --color-coolant: var(--coolant);
+  --font-sans: var(--font-archivo);
+}
+
+html {
+  background: var(--chill);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--coolant);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--coolant);
+  text-underline-offset: 3px;
+}
+
+/* Type scale (1.25 ratio) using Archivo's width axis as the expressive device. */
+.display {
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+}
+.h2 {
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  font-size: 1.56rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-weight: 650;
+  font-variation-settings: "wdth" 100;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.condensed {
+  font-variation-settings: "wdth" 80;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--steel);
+}
+.measure {
+  max-width: 62ch;
+}
+
+.shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+/* Lot tag: a butcher's hang tag with a punched hole, colored by action. */
+.tag {
+  --c: var(--steel);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.15em 0.65em 0.15em 0.5em;
+  border: 1.5px solid var(--c);
+  border-radius: 3px 999px 999px 3px;
+  background: color-mix(in srgb, var(--c) 16%, white);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-variation-settings: "wdth" 88;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.tag::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+
+/* Data tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--steel);
+  font-size: 0.8rem;
+  font-variation-settings: "wdth" 85;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1.5px solid var(--ink);
+  white-space: nowrap;
+}
+.table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+.table .r {
+  text-align: right;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Lot grid: every lot in the chain as one cell */
+.lot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(1.6rem, 1fr));
+  gap: 4px;
+}
+.lot-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lot-cell {
+    animation: chill-in 420ms ease-out both;
+    animation-delay: calc(var(--i) * 9ms);
+  }
+}
+@keyframes chill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Flow diagram */
+.flow {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr;
+  counter-reset: step;
+}
+@media (min-width: 900px) {
+  .flow {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.flow-step {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-top: 4px solid var(--coolant);
+  background: var(--panel);
+}
+.flow-step + .flow-step {
+  border-left: 1px solid var(--rule);
+}
+@media (max-width: 899px) {
+  .flow-step + .flow-step {
+    border-left: none;
+  }
+  .flow-step {
+    border-top-width: 0;
+    border-left: 4px solid var(--coolant) !important;
+    margin-bottom: 0.75rem;
+  }
+}
+.flow-node {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  background: var(--coolant-soft);
+  color: var(--coolant);
+  font-weight: 600;
+  font-size: 0.8rem;
+  font-variation-settings: "wdth" 85;
+}
+.flow-arrow {
+  position: absolute;
+  top: -4px;
+  right: -0.6rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: translateY(-50%) translateY(2px);
+  color: var(--coolant);
+  z-index: 1;
+}
+@media (max-width: 899px) {
+  .flow-arrow {
+    display: none;
+  }
+}
+
+/* Role cards */
+.role-card {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 10px solid var(--coolant);
+  border-radius: 4px;
+  padding: 1.75rem 1.75rem 1.5rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.role-card:hover {
+  background: white;
+  border-color: var(--coolant);
+}
+
+/* Chat */
+.bubble-user {
+  align-self: flex-end;
+  background: var(--coolant);
+  color: white;
+  border-radius: 10px 10px 2px 10px;
+  padding: 0.6rem 0.9rem;
+  max-width: 85%;
+}
+.bubble-bot {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 10px 10px 10px 2px;
+  padding: 0.75rem 1rem;
+  max-width: 92%;
+  white-space: pre-wrap;
+}
+.bubble-error {
+  align-self: flex-start;
+  border: 1.5px solid var(--a-cuarentena);
+  background: #fdeeee;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+details.query > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details.query > summary::-webkit-details-marker {
+  display: none;
+}
+details.query > summary .chev {
+  transition: transform 160ms ease;
+}
+details.query[open] > summary .chev {
+  transform: rotate(90deg);
+}
+
+.table tbody th {
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  border-bottom: 1px solid var(--rule);
+}
+.table tbody tr:last-child th {
+  border-bottom: none;
+}
