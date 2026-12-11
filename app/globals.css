@@ -312,3 +312,108 @@ details.query[open] > summary .chev {
 .table tbody tr:last-child th {
   border-bottom: none;
 }
+
+/* Simulator: day list with a per-day action mix bar */
+.day-list {
+  max-height: 70vh;
+  overflow-y: auto;
+  font-size: 0.88rem;
+}
+.day-row {
+  display: grid;
+  grid-template-columns: 1fr 2.6rem 2.4rem 2.4rem 2.4rem;
+  column-gap: 0.25rem;
+  align-items: baseline;
+  padding: 0.4rem 1rem 0.45rem 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.day-row .r {
+  text-align: right;
+}
+.day-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--panel);
+  color: var(--steel);
+  font-weight: 600;
+  font-size: 0.75rem;
+  font-variation-settings: "wdth" 85;
+  border-bottom: 1.5px solid var(--ink);
+}
+.day-month {
+  position: sticky;
+  top: 1.85rem;
+  z-index: 1;
+  padding: 0.35rem 1rem 0.3rem 0.85rem;
+  background: var(--chill);
+  border-bottom: 1px solid var(--rule);
+  font-weight: 700;
+  font-size: 0.8rem;
+  font-variation-settings: "wdth" 112;
+  color: var(--coolant);
+}
+.day-btn {
+  width: 100%;
+  text-align: left;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+}
+.day-btn:hover {
+  background: white;
+}
+.day-btn[aria-pressed="true"] {
+  background: var(--coolant-soft);
+  border-left-color: var(--coolant);
+}
+.day-btn:focus-visible {
+  outline-offset: -3px;
+}
+.mix-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  height: 4px;
+  margin-top: 0.3rem;
+  border-radius: 2px;
+  overflow: hidden;
+  gap: 1px;
+}
+
+.field {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: white;
+  padding: 0.45rem 0.65rem;
+  color: var(--ink);
+  min-height: 2.5rem;
+}
+.btn-primary {
+  border-radius: 6px;
+  background: var(--coolant);
+  color: white;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 10px solid var(--coolant);
+  border-radius: 4px;
+  padding: 1.5rem 1.75rem;
+}
+.send-ok {
+  border: 1.5px solid var(--a-normal);
+  background: #e9f7eb;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+}
